@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Sorry, Tiya 🐼💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --pink:       #ff6eb4;
+      --rose:       #ff3f7f;
+      --blush:      #ffd6e7;
+      --petal:      #ffb3d1;
+      --cream:      #fff5f9;
+      --deep:       #c0145c;
+      --lavender:   #f3a8cc;
+    }
+
+```
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #ffe4f0 0%, #ffc2dc 30%, #ffadd4 60%, #ff85c1 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── Animated background blobs ── */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+  animation: drift 12s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.blob1 { width: 420px; height: 420px; background: #ff3f7f; top: -120px; left: -120px; animation-delay: 0s; }
+.blob2 { width: 320px; height: 320px; background: #ff85c1; bottom: -80px; right: -80px; animation-delay: 3s; }
+.blob3 { width: 260px; height: 260px; background: #ffc2dc; top: 40%; left: 60%; animation-delay: 6s; }
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(30px, 30px) scale(1.07); }
+}
+
+/* ── Floating hearts ── */
+.hearts-container {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  overflow: hidden;
+}
+.heart-float {
+  position: absolute;
+  bottom: -60px;
+  font-size: 1.4rem;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) scale(0.7) rotate(-10deg); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(-105vh) scale(1.1) rotate(15deg); opacity: 0; }
+}
+
+/* ── Floating panda stickers ── */
+.panda-sticker {
+  position: fixed;
+  font-size: 3rem;
+  pointer-events: none;
+  z-index: 1;
+  animation: stickerFloat ease-in-out infinite;
+  filter: drop-shadow(2px 4px 8px rgba(192,20,92,.25));
+}
+@keyframes stickerFloat {
+  0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
+  50%       { transform: translateY(-22px) rotate(6deg) scale(1.06); }
+}
+
+/* ── Main card ── */
+.card-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 20px 60px;
+}
+
+.card {
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(18px);
+  border: 2px solid rgba(255,255,255,0.9);
+  border-radius: 40px;
+  padding: 50px 44px;
+  max-width: 560px;
+  width: 100%;
+  box-shadow:
+    0 30px 80px rgba(255,63,127,.18),
+    0 8px 32px rgba(255,110,180,.15),
+    inset 0 1px 0 rgba(255,255,255,0.95);
+  text-align: center;
+  animation: cardPop 0.8s cubic-bezier(.34,1.56,.64,1) forwards;
+  position: relative;
+  overflow: hidden;
+}
+@keyframes cardPop {
+  0%   { opacity: 0; transform: scale(0.7) translateY(40px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* shimmer stripe */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.5) 50%, transparent 60%);
+  animation: shimmer 4s ease infinite;
+  border-radius: inherit;
+}
+@keyframes shimmer {
+  0%   { transform: translateX(-200%); }
+  100% { transform: translateX(200%); }
+}
+
+/* ── Panda hero ── */
+.panda-hero {
+  font-size: 6rem;
+  display: block;
+  animation: pandaBounce 1s ease 0.6s both, pandaWiggle 3s ease-in-out 1.8s infinite;
+  filter: drop-shadow(0 8px 20px rgba(192,20,92,.2));
+  margin-bottom: 8px;
+}
+@keyframes pandaBounce {
+  0%   { opacity: 0; transform: scale(0) rotate(-15deg); }
+  60%  { transform: scale(1.2) rotate(5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes pandaWiggle {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50%       { transform: rotate(4deg) scale(1.04); }
+}
+
+/* ── Title ── */
+.sorry-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.8rem;
+  background: linear-gradient(135deg, var(--rose), var(--deep), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.15;
+  animation: fadeSlide 0.7s ease 1s both;
+  margin-bottom: 6px;
+}
+
+.name-tag {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  color: var(--deep);
+  display: block;
+  animation: fadeSlide 0.7s ease 1.2s both;
+  margin-bottom: 22px;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Divider ── */
+.divider {
+  display: flex; align-items: center; gap: 10px; margin: 0 auto 22px;
+  animation: fadeSlide 0.7s ease 1.3s both;
+}
+.divider-line { flex: 1; height: 2px; background: linear-gradient(to right, transparent, var(--petal), transparent); }
+.divider-emoji { font-size: 1.2rem; }
+
+/* ── Message ── */
+.sorry-message {
+  font-size: 1.06rem;
+  color: #7a3050;
+  line-height: 1.85;
+  animation: fadeSlide 0.7s ease 1.4s both;
+  margin-bottom: 28px;
+}
+.sorry-message strong { color: var(--rose); font-weight: 800; }
+
+/* ── Panda reasons ── */
+.reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+  animation: fadeSlide 0.7s ease 1.5s both;
+}
+.reason-pill {
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--blush), #fff0f7);
+  border: 1.5px solid var(--petal);
+  border-radius: 50px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  color: #9b2060;
+  font-weight: 700;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+.reason-pill:hover {
+  transform: translateX(6px) scale(1.02);
+  box-shadow: 0 4px 18px rgba(255,63,127,.18);
+}
+.pill-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+/* ── Forgive button ── */
+.forgive-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--pink), var(--rose), var(--deep));
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  border: none;
+  border-radius: 60px;
+  padding: 18px 44px;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(192,20,92,.35), 0 2px 8px rgba(255,63,127,.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: fadeSlide 0.7s ease 1.7s both, pulseGlow 2.5s ease 2.5s infinite;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.02em;
+}
+.forgive-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.15);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.forgive-btn:hover { transform: scale(1.06) translateY(-3px); box-shadow: 0 14px 40px rgba(192,20,92,.4); }
+.forgive-btn:hover::after { opacity: 1; }
+.forgive-btn:active { transform: scale(0.97); }
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 8px 30px rgba(192,20,92,.35), 0 0 0 0 rgba(255,63,127,.4); }
+  50%       { box-shadow: 0 8px 30px rgba(192,20,92,.35), 0 0 0 12px rgba(255,63,127,0); }
+}
+
+/* ── Forgiven state ── */
+.forgiven-msg {
+  display: none;
+  font-family: 'Pacifico', cursive;
+  font-size: 1.9rem;
+  background: linear-gradient(135deg, #ff3f7f, #c0145c);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: zoomPop 0.6s cubic-bezier(.34,1.56,.64,1) forwards;
+  margin-top: 16px;
+}
+@keyframes zoomPop {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Footer ── */
+.footer-note {
+  font-size: 0.82rem;
+  color: #c06090;
+  margin-top: 26px;
+  animation: fadeSlide 0.7s ease 2s both;
+  font-style: italic;
+}
+
+/* ── Decorative top sparkles ── */
+.sparkle-row {
+  display: flex; justify-content: center; gap: 14px;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  animation: fadeSlide 0.5s ease 0.3s both;
+}
+.sparkle-row span { animation: spin 4s linear infinite; display: inline-block; }
+.sparkle-row span:nth-child(2) { animation-delay: 1s; }
+.sparkle-row span:nth-child(3) { animation-delay: 2s; }
+@keyframes spin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.2); } 100% { transform: rotate(360deg) scale(1); } }
+
+/* ── Page title panda ── */
+.page-title {
+  font-family: 'Pacifico', cursive;
+  color: white;
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 12px rgba(192,20,92,.4);
+  letter-spacing: 0.05em;
+  animation: fadeSlide 0.6s ease 0.1s both;
+  position: relative; z-index: 10;
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <!-- Background blobs -->
+
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <!-- Floating hearts -->
+
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <!-- Floating panda stickers -->
+
+  <div class="panda-sticker" style="top:8%;left:4%;font-size:2.6rem;animation-duration:5s;animation-delay:0s;">🐼</div>
+  <div class="panda-sticker" style="top:15%;right:5%;font-size:3.5rem;animation-duration:6s;animation-delay:1s;">🐼</div>
+  <div class="panda-sticker" style="bottom:12%;left:6%;font-size:2.2rem;animation-duration:4.5s;animation-delay:2s;">🐼</div>
+  <div class="panda-sticker" style="bottom:18%;right:4%;font-size:3rem;animation-duration:7s;animation-delay:0.5s;">🐼</div>
+  <div class="panda-sticker" style="top:50%;left:2%;font-size:2rem;animation-duration:5.5s;animation-delay:1.5s;">🎀</div>
+  <div class="panda-sticker" style="top:50%;right:2%;font-size:2rem;animation-duration:6s;animation-delay:3s;">🌸</div>
+  <div class="panda-sticker" style="top:75%;left:50%;font-size:1.8rem;animation-duration:4s;animation-delay:2s;">💕</div>
+
+  <div class="card-wrapper">
+    <p class="page-title">🐼 A special message for you 🌸</p>
+
+```
+<div class="card">
+  <div class="sparkle-row">
+    <span>✨</span><span>🌸</span><span>✨</span>
+  </div>
+
+  <span class="panda-hero">🐼</span>
+
+  <h1 class="sorry-title">I'm So Sorry,</h1>
+  <span class="name-tag">Dear Tiya 💕</span>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-emoji">🌸</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <p class="sorry-message">
+    Hey Tiya, I know I messed up. 🥺<br/>
+    And I hate that feeling more than anything — <strong>because you matter so much to me.</strong>
+    <br/><br/>
+    This little panda came all the way here just to say what I couldn't say well enough on my own…
+    <br/><br/>
+    <strong>I'm truly, deeply, whole-heartedly sorry. 💗</strong>
+  </p>
+
+  <div class="reasons">
+    <div class="reason-pill"><span class="pill-icon">🐼</span> I promise to be more careful with your feelings</div>
+    <div class="reason-pill"><span class="pill-icon">💖</span> You deserve the best version of me, always</div>
+    <div class="reason-pill"><span class="pill-icon">🌸</span> I value you more than words can say</div>
+    <div class="reason-pill"><span class="pill-icon">🎀</span> This panda pinky-swears it won't happen again!</div>
+  </div>
+
+  <button class="forgive-btn" id="forgiveBtn" onclick="handleForgive()">
+    🐼 Yes, I forgive you!
+  </button>
+
+  <div class="forgiven-msg" id="forgivenMsg">
+    Yaaaay! 🎉 You're the best, Tiya! 💕🐼
+  </div>
+
+  <p class="footer-note">Made with 🌸 and a LOT of love, just for Tiya</p>
+</div>
+```
+
+  </div>
+
+  <script>
+    // ── Floating hearts setup ──
+    const heartsContainer = document.getElementById('heartsContainer');
+    const heartSymbols = ['💕','🌸','💗','🩷','💖','🌷','💝','🎀'];
+
+    function createHeart() {
+      const h = document.createElement('div');
+      h.className = 'heart-float';
+      h.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+      const dur = 7 + Math.random() * 8;
+      h.style.animationDuration = dur + 's';
+      h.style.animationDelay = (Math.random() * 4) + 's';
+      heartsContainer.appendChild(h);
+      setTimeout(() => h.remove(), (dur + 4) * 1000);
+    }
+
+    // Spawn hearts continuously
+    setInterval(createHeart, 600);
+    for (let i = 0; i < 8; i++) setTimeout(createHeart, i * 300);
+
+    // ── Forgive button ──
+    function handleForgive() {
+      const btn = document.getElementById('forgiveBtn');
+      const msg = document.getElementById('forgivenMsg');
+
+      btn.style.display = 'none';
+      msg.style.display = 'block';
+
+      // Confetti burst!
+      const colors = ['#ff6eb4','#ff3f7f','#ffb3d1','#c0145c','#ffd6e7','#ff85c1'];
+      confetti({ particleCount: 180, spread: 100, origin: { y: 0.6 }, colors });
+      setTimeout(() => confetti({ particleCount: 80, spread: 70, origin: { y: 0.5, x: 0.2 }, colors }), 300);
+      setTimeout(() => confetti({ particleCount: 80, spread: 70, origin: { y: 0.5, x: 0.8 }, colors }), 500);
+
+      // Extra hearts burst
+      for (let i = 0; i < 20; i++) setTimeout(createHeart, i * 80);
+    }
+  </script>
+
+</body>
+</html>
